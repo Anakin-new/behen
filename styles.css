@@ -1,0 +1,1032 @@
+/* ===========================================================
+   Aru's Study Companion — styles.css
+   Mobile-first, cozy & warm. Fully responsive: true full-bleed
+   on phones AND on desktop/PC — no "floating card", no wasted
+   screen space. Type scales up at wider breakpoints for comfortable
+   reading on bigger monitors.
+   =========================================================== */
+
+:root {
+  --cocoa: #6b4f4f;
+  --rose: #c9656b;
+  --rose-dark: #b14e55;
+  --blush: #fbf1ed;
+  --peach: #f3dcc9;
+  --cream: #fffbf6;
+  --success: #1e6b3c;
+  --success-bg: #e6f3ea;
+  --error: #b3433d;
+  --error-bg: #fceae8;
+  --text-soft: #8a7468;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:
+    "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 4px 16px rgba(107, 79, 79, 0.1);
+  --shadow-card: 0 6px 20px rgba(107, 79, 79, 0.12);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Content column width + reading max-width — widen at larger breakpoints. */
+  --content-max: 100%;
+  --home-max: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+
+  /* 2. Disable text selection / hold-to-copy */
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and Consumer Edge */
+  user-select: none; /* Standard syntax */
+
+  /* 3. Disable the long-press context menu (images, links, etc.) */
+  -webkit-touch-callout: none;
+
+  /* 4. Optional: Prevent pull-to-refresh pulling down the whole page */
+  overscroll-behavior-y: contain;
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* The app always fills the entire viewport — on phones AND on
+   desktop. No card, no margins around it, no wasted space. */
+#app {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--cream);
+  position: relative;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--cocoa);
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+a {
+  color: var(--rose);
+}
+
+/* ---------- Screen show/hide + transitions ---------- */
+.screen {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  opacity: 0;
+}
+.screen.active {
+  display: flex;
+  animation: screenFadeIn 0.28s ease forwards;
+}
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.active {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  min-height: 50px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.15s ease,
+    opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-block {
+  width: 100%;
+  display: block;
+}
+.btn-primary {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover {
+  background: var(--rose-dark);
+}
+.btn-primary:disabled {
+  background: var(--peach);
+  color: #b59e8c;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-secondary {
+  background: var(--blush);
+  color: var(--cocoa);
+  border: 1.5px solid var(--peach);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--cocoa);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.icon-btn:active {
+  background: var(--peach);
+}
+
+/* ===========================================================
+   WELCOME SCREEN
+   =========================================================== */
+.welcome-wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: auto;
+  padding: 64px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.welcome-glyph {
+  font-size: 52px;
+  margin-bottom: 18px;
+}
+.welcome-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.welcome-sub {
+  color: var(--text-soft);
+  font-size: 15.5px;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+.welcome-label {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.welcome-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--peach);
+  background: var(--blush);
+  color: var(--cocoa);
+  margin-bottom: 20px;
+  font-family: var(--font-body);
+}
+.welcome-input:focus {
+  outline: 2px solid var(--rose);
+  outline-offset: 1px;
+}
+
+/* ===========================================================
+   HOME SCREEN
+   =========================================================== */
+#screen-home {
+  padding: 28px 20px 40px;
+  align-items: center;
+}
+.home-header {
+  width: 100%;
+  max-width: var(--home-max);
+  margin: 0 auto 4px;
+}
+.home-greeting {
+  font-size: 14px;
+  color: var(--text-soft);
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+.home-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+.home-encouragement {
+  width: 100%;
+  max-width: var(--home-max);
+  margin: 14px auto 26px;
+  font-size: 15px;
+  color: var(--cocoa);
+  background: var(--peach);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  line-height: 1.45;
+}
+
+.subject-list {
+  width: 100%;
+  max-width: var(--home-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subject-card {
+  background: var(--blush);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: transform 0.12s ease;
+}
+.subject-card:active {
+  transform: scale(0.98);
+}
+.subject-card:hover {
+  transform: translateY(-2px);
+}
+
+.progress-ring {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  position: relative;
+}
+.progress-ring svg {
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+  display: block;
+}
+.progress-ring-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  font-family: var(--font-body);
+}
+
+.subject-card-text {
+  flex: 1;
+  min-width: 0;
+}
+.subject-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.subject-card-sub {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+.subject-card-chevron {
+  color: var(--rose);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* ===========================================================
+   TOPBAR (shared: roadmap, topic, quiz)
+   =========================================================== */
+.topbar {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 14px 10px;
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  z-index: 5;
+  gap: 4px;
+}
+.topbar-title {
+  font-size: 17px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-spacer {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+/* ===========================================================
+   ROADMAP SCREEN
+   =========================================================== */
+.roadmap-progress-wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 4px 24px 18px;
+}
+.roadmap-progress-track {
+  height: 8px;
+  background: var(--peach);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.roadmap-progress-fill {
+  height: 100%;
+  background: var(--rose);
+  border-radius: 8px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.roadmap-progress-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.roadmap-trail {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 10px 24px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trail-node-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.trail-connector {
+  width: 4px;
+  height: 28px;
+  background: var(--peach);
+  border-radius: 4px;
+}
+.trail-connector.is-complete {
+  background: var(--success);
+  opacity: 0.45;
+}
+
+.trail-node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  background: var(--blush);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.12s ease;
+}
+.trail-node:active:not(.is-locked) {
+  transform: scale(0.98);
+}
+.trail-node:hover:not(.is-locked) {
+  transform: translateY(-2px);
+}
+.trail-node.is-locked {
+  background: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+.trail-node.is-current {
+  border: 2px solid var(--rose);
+}
+
+.trail-node-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.trail-node.is-complete .trail-node-badge {
+  background: var(--success);
+  color: #fff;
+}
+.trail-node.is-current .trail-node-badge {
+  background: var(--rose);
+  color: #fff;
+}
+.trail-node.is-locked .trail-node-badge {
+  background: var(--peach);
+  color: #b59e8c;
+}
+
+.trail-node-text {
+  flex: 1;
+  min-width: 0;
+}
+.trail-node-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.trail-node.is-complete .trail-node-eyebrow {
+  color: var(--success);
+}
+.trail-node.is-current .trail-node-eyebrow {
+  color: var(--rose);
+}
+.trail-node.is-locked .trail-node-eyebrow {
+  color: var(--text-soft);
+}
+.trail-node-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cocoa);
+}
+.trail-node.is-locked .trail-node-title {
+  color: var(--text-soft);
+}
+
+/* ===========================================================
+   TOPIC DETAIL SCREEN
+   =========================================================== */
+#screen-topic {
+  padding-bottom: 0;
+}
+.topic-scroll {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 6px 24px 0;
+  overflow-y: auto;
+}
+.topic-eyebrow {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--rose);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+}
+.topic-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+.topic-content {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--cocoa);
+}
+.topic-content p {
+  margin: 0 0 16px;
+}
+.topic-content ul,
+.topic-content ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.topic-content li {
+  margin-bottom: 6px;
+}
+.topic-content code {
+  background: var(--peach);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+.topic-content pre {
+  background: var(--cocoa);
+  color: var(--cream);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.topic-content pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.topic-content strong {
+  color: var(--cocoa);
+}
+.topic-content em {
+  color: var(--rose-dark);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.practice-tip {
+  background: var(--peach);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+.practice-tip-label {
+  font-weight: 800;
+  font-size: 13.5px;
+  margin: 0 0 6px;
+}
+.practice-tip-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--cocoa);
+}
+.topic-bottom-spacer {
+  height: 8px;
+}
+
+.sticky-bottom {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--cream) 60%, rgba(255, 251, 246, 0));
+  padding: 18px 24px calc(18px + var(--safe-bottom));
+}
+
+/* ===========================================================
+   QUIZ SCREEN
+   =========================================================== */
+.quiz-progress-track {
+  flex: 1;
+  height: 8px;
+  background: var(--peach);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 8px;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--rose);
+  border-radius: 8px;
+  transition: width 0.35s ease;
+  width: 20%;
+}
+
+.quiz-body {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 12px 24px 24px;
+  flex: 1;
+}
+.quiz-q-counter {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-soft);
+  margin: 0 0 10px;
+}
+.quiz-question {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quiz-option {
+  background: var(--blush);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  font-size: 15.5px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--cocoa);
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+.quiz-option:active {
+  transform: scale(0.98);
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--peach);
+}
+.quiz-option.is-selected {
+  border-color: var(--rose);
+  background: var(--peach);
+}
+.quiz-option.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+.quiz-option.is-incorrect {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+.quiz-option.is-disabled-other {
+  opacity: 0.55;
+}
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-feedback {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.quiz-feedback.is-correct {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.quiz-feedback.is-incorrect {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* ---------- Results sub-view ---------- */
+.quiz-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 60px;
+}
+.results-emoji {
+  font-size: 56px;
+  margin-bottom: 18px;
+}
+.results-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.results-score {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--rose);
+  margin: 0 0 8px;
+}
+.results-sub {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.5;
+  max-width: 280px;
+  margin: 0;
+}
+.sync-toast {
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-soft);
+  background: var(--blush);
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+/* ===========================================================
+   Accessibility niceties
+   =========================================================== */
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* ===========================================================
+   RESPONSIVE SCALE-UP — tablets & small laptops (≥700px)
+   Still full-bleed (the cream background fills the whole window),
+   but the reading column gets a comfortable max-width and every
+   font size steps up for easier reading on a bigger screen.
+   =========================================================== */
+@media (min-width: 700px) {
+  :root {
+    --content-max: 720px;
+    --home-max: 880px;
+  }
+
+  .icon-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+  .btn {
+    font-size: 17.5px;
+    min-height: 54px;
+    padding: 15px 22px;
+  }
+
+  .welcome-glyph {
+    font-size: 64px;
+  }
+  .welcome-title {
+    font-size: 36px;
+  }
+  .welcome-sub {
+    font-size: 17.5px;
+    max-width: 480px;
+  }
+  .welcome-label {
+    font-size: 15px;
+  }
+  .welcome-input {
+    font-size: 17px;
+    padding: 16px 18px;
+  }
+
+  #screen-home {
+    padding: 44px 32px 56px;
+  }
+  .home-greeting {
+    font-size: 15.5px;
+  }
+  .home-title {
+    font-size: 32px;
+  }
+  .home-encouragement {
+    font-size: 16.5px;
+    padding: 16px 20px;
+  }
+
+  .subject-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .subject-card {
+    padding: 22px;
+  }
+  .progress-ring,
+  .progress-ring svg {
+    width: 68px;
+    height: 68px;
+  }
+  .progress-ring-pct {
+    font-size: 14.5px;
+  }
+  .subject-card-title {
+    font-size: 18.5px;
+  }
+  .subject-card-sub {
+    font-size: 14.5px;
+  }
+
+  .topbar {
+    padding: 18px 14px;
+  }
+  .topbar-title {
+    font-size: 19px;
+  }
+
+  .roadmap-progress-label {
+    font-size: 14.5px;
+  }
+  .trail-node {
+    padding: 18px 20px;
+    gap: 18px;
+  }
+  .trail-node-badge {
+    width: 50px;
+    height: 50px;
+    font-size: 21px;
+  }
+  .trail-node-eyebrow {
+    font-size: 12.5px;
+  }
+  .trail-node-title {
+    font-size: 17px;
+  }
+
+  .topic-title {
+    font-size: 30px;
+    margin-bottom: 24px;
+  }
+  .topic-eyebrow {
+    font-size: 14px;
+  }
+  .topic-content {
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  .topic-content pre {
+    font-size: 15px;
+    padding: 18px 20px;
+  }
+  .practice-tip {
+    padding: 20px;
+  }
+  .practice-tip-label {
+    font-size: 15px;
+  }
+  .practice-tip-text {
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+
+  .quiz-q-counter {
+    font-size: 14.5px;
+  }
+  .quiz-question {
+    font-size: 27px;
+    margin-bottom: 28px;
+  }
+  .quiz-option {
+    font-size: 17.5px;
+    padding: 18px 20px;
+    min-height: 54px;
+  }
+  .quiz-feedback {
+    font-size: 16px;
+    padding: 16px 18px;
+  }
+
+  .results-emoji {
+    font-size: 68px;
+  }
+  .results-title {
+    font-size: 30px;
+  }
+  .results-score {
+    font-size: 19px;
+  }
+  .results-sub {
+    font-size: 17px;
+    max-width: 420px;
+  }
+}
+
+/* ===========================================================
+   RESPONSIVE SCALE-UP — large desktop monitors (≥1100px)
+   One more step up so nothing looks cramped or squinty on a
+   24"+ screen, while keeping reading lines a comfortable length.
+   =========================================================== */
+@media (min-width: 1100px) {
+  :root {
+    --content-max: 800px;
+    --home-max: 1080px;
+  }
+
+  .btn {
+    font-size: 19px;
+    min-height: 58px;
+    padding: 17px 26px;
+  }
+  .icon-btn {
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
+  }
+
+  .welcome-title {
+    font-size: 42px;
+  }
+  .welcome-sub {
+    font-size: 19px;
+    max-width: 520px;
+  }
+
+  .home-title {
+    font-size: 36px;
+  }
+  .home-encouragement {
+    font-size: 18px;
+  }
+  .subject-card-title {
+    font-size: 20px;
+  }
+  .subject-card-sub {
+    font-size: 15.5px;
+  }
+  .progress-ring,
+  .progress-ring svg {
+    width: 76px;
+    height: 76px;
+  }
+  .progress-ring-pct {
+    font-size: 15.5px;
+  }
+
+  .topbar-title {
+    font-size: 21px;
+  }
+  .trail-node-title {
+    font-size: 18.5px;
+  }
+  .trail-node-badge {
+    width: 56px;
+    height: 56px;
+    font-size: 23px;
+  }
+
+  .topic-title {
+    font-size: 34px;
+  }
+  .topic-content {
+    font-size: 19.5px;
+    line-height: 1.8;
+  }
+  .practice-tip-text {
+    font-size: 18px;
+  }
+
+  .quiz-question {
+    font-size: 30px;
+  }
+  .quiz-option {
+    font-size: 18.5px;
+    padding: 20px 22px;
+    min-height: 58px;
+  }
+
+  .results-title {
+    font-size: 34px;
+  }
+  .results-sub {
+    font-size: 18px;
+  }
+}

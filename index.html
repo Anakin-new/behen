@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="google" content="notranslate" />
+    <title>Study Companion</title>
+    <meta
+      name="description"
+      content="A cozy way to work through the MCA semester syllabus, one topic at a time."
+    />
+    <meta name="theme-color" content="#6B4F4F" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
+    <link rel="icon" href="icons/icon-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ============ WELCOME SCREEN (first launch only) ============ -->
+      <section class="screen" id="screen-welcome">
+        <div class="welcome-wrap">
+          <div class="welcome-glyph">📖</div>
+          <h1 class="welcome-title">Anakin Study Companion</h1>
+          <p class="welcome-sub">
+            A cozy little place to make your way through this semester, one
+            topic at a time.
+          </p>
+          <label class="welcome-label" for="name-input"
+            >What should I call you?</label
+          >
+          <input
+            type="text"
+            id="name-input"
+            class="welcome-input"
+            placeholder="Type your name…"
+            maxlength="30"
+            autocomplete="given-name"
+          />
+          <button class="btn btn-primary btn-block" id="welcome-continue">
+            Let's begin
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ HOME SCREEN ============ -->
+      <section class="screen" id="screen-home">
+        <header class="home-header">
+          <div>
+            <p class="home-greeting" id="home-greeting">Hi, friend 👋</p>
+            <h1 class="home-title">Anakin Study Companion</h1>
+          </div>
+        </header>
+        <p class="home-encouragement" id="home-encouragement"></p>
+        <div class="subject-list" id="subject-list">
+          <!-- subject cards injected here -->
+        </div>
+      </section>
+
+      <!-- ============ ROADMAP SCREEN ============ -->
+      <section class="screen" id="screen-roadmap">
+        <header class="topbar">
+          <button class="icon-btn" id="roadmap-back" aria-label="Back to home">
+            ←
+          </button>
+          <h1 class="topbar-title" id="roadmap-title">Subject</h1>
+          <div class="topbar-spacer"></div>
+        </header>
+        <div class="roadmap-progress-wrap">
+          <div class="roadmap-progress-track">
+            <div class="roadmap-progress-fill" id="roadmap-progress-fill"></div>
+          </div>
+          <p class="roadmap-progress-label" id="roadmap-progress-label">
+            0/12 topics done
+          </p>
+        </div>
+        <div class="roadmap-trail" id="roadmap-trail">
+          <!-- topic nodes injected here -->
+        </div>
+      </section>
+
+      <!-- ============ TOPIC DETAIL SCREEN ============ -->
+      <section class="screen" id="screen-topic">
+        <header class="topbar">
+          <button class="icon-btn" id="topic-back" aria-label="Back to roadmap">
+            ←
+          </button>
+          <h1 class="topbar-title" id="topic-subject-title">Subject</h1>
+          <div class="topbar-spacer"></div>
+        </header>
+        <div class="topic-scroll">
+          <p class="topic-eyebrow" id="topic-eyebrow">Topic 1 of 12</p>
+          <h2 class="topic-title" id="topic-title">Topic title</h2>
+          <div class="topic-content" id="topic-content">
+            <!-- lesson content injected here -->
+          </div>
+          <div class="practice-tip" id="practice-tip-wrap" hidden>
+            <p class="practice-tip-label">💡 Try this</p>
+            <p class="practice-tip-text" id="practice-tip-text"></p>
+          </div>
+          <div class="topic-bottom-spacer"></div>
+        </div>
+        <div class="sticky-bottom">
+          <button class="btn btn-primary btn-block" id="topic-done-btn">
+            I'm done reading → Take the quiz
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ QUIZ SCREEN ============ -->
+      <section class="screen" id="screen-quiz">
+        <header class="topbar">
+          <button class="icon-btn" id="quiz-exit" aria-label="Exit quiz">
+            ✕
+          </button>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="topbar-spacer"></div>
+        </header>
+
+        <div class="quiz-body" id="quiz-question-view">
+          <p class="quiz-q-counter" id="quiz-q-counter">Question 1 of 5</p>
+          <h2 class="quiz-question" id="quiz-question-text">Question text</h2>
+          <div class="quiz-options" id="quiz-options">
+            <!-- options injected here -->
+          </div>
+          <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+        </div>
+
+        <div class="sticky-bottom">
+          <button class="btn btn-primary btn-block" id="quiz-next-btn" disabled>
+            Next
+          </button>
+        </div>
+
+        <!-- Results sub-view (shown instead of quiz-question-view at the end) -->
+        <div class="quiz-body quiz-results" id="quiz-results-view" hidden>
+          <div class="results-emoji" id="results-emoji">🎉</div>
+          <h2 class="results-title" id="results-title">Topic Complete!</h2>
+          <p class="results-score" id="results-score">5 / 5</p>
+          <p class="results-sub" id="results-sub">
+            Nice work — that one's locked in.
+          </p>
+          <div class="sync-toast" id="sync-toast" hidden></div>
+        </div>
+        <div class="sticky-bottom" id="results-actions" hidden>
+          <button class="btn btn-primary btn-block" id="results-continue-btn">
+            Back to roadmap
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
